@@ -97,9 +97,27 @@ main{overflow:hidden}.hero{min-height:calc(100svh - 68px);padding:8vh 9vw 7vh;di
 .letter-room.opened .envelope-hint{opacity:0}
 @media(max-width:760px){.envelope-stage{min-height:390px}.envelope-button{height:175px}.letter-room.opened .envelope-stage{min-height:220px}.letter-room.opened .envelope-button{transform:scale(.58);margin:-35px 0}}
 @media(prefers-reduced-motion:reduce){.hero-text,.hero-art,.hero-art:before,.hero-photo,.envelope-stage:before,.envelope-stage:after{animation:none!important}.envelope-button,.env-flap,.env-letter,.letter-layout{transition:none!important}}
+
+body.intro-active{overflow:hidden}
+.opening-scene{position:fixed;inset:0;z-index:1000;background:radial-gradient(ellipse at 50% 48%,#173b68 0%,#0a2042 48%,#050f22 100%);display:grid;place-items:center;overflow:hidden;animation:sceneFade 1s ease 6.7s forwards}
+.opening-scene:before{content:"";position:absolute;inset:7%;border:1px solid #d9b98b55;box-shadow:inset 0 0 60px #d6b77b0b;animation:frameIn 1.2s ease both}
+.opening-scene:after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 38%,#b7d7ff16 49%,#f4d8a51c 51%,transparent 62%);transform:translateX(-110%);animation:scanLight 2.2s ease-in-out .7s forwards}
+.opening-orbit{position:absolute;width:min(62vw,560px);aspect-ratio:1;border:1px solid #d9b98b35;border-radius:50%;box-shadow:0 0 0 35px #d9b98b08,0 0 0 70px #d9b98b05;animation:orbitIn 7s linear infinite}
+.opening-orbit:before,.opening-orbit:after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:#e9c99a;box-shadow:0 0 18px 5px #e9c99a88;top:12%;left:20%}
+.opening-orbit:after{top:auto;left:auto;right:9%;bottom:24%;width:4px;height:4px}
+.opening-beam{position:absolute;width:1px;height:70%;background:linear-gradient(transparent,#e9c99a99,transparent);transform:rotate(35deg);animation:beamIn 2s ease .5s both}
+.opening-copy{position:relative;z-index:2;text-align:center;padding:24px;opacity:0;animation:copyIn 1.2s cubic-bezier(.2,.8,.2,1) .9s forwards}
+.opening-overline{font:10px var(--mono);letter-spacing:.3em;text-transform:uppercase;color:#e9a18d;margin:0 0 24px}
+.opening-title{font:400 clamp(3.4rem,10vw,8rem)/.95 var(--serif);letter-spacing:-.05em;color:#f1eee6;margin:0}.opening-title em{color:#e9a18d;font-weight:400}
+.opening-date{font:11px var(--mono);letter-spacing:.35em;color:#d7c6a8;margin:30px 0 0}
+.opening-progress{width:130px;height:1px;background:#ffffff26;margin:34px auto 0;overflow:hidden}.opening-progress:after{content:"";display:block;height:100%;width:100%;background:#e9a18d;transform:scaleX(0);transform-origin:left;animation:progressRun 5.1s linear 1.3s forwards}
+.opening-panel{position:absolute;top:0;bottom:0;width:50%;background:#07172f;z-index:3;animation:panelLeave 1.25s cubic-bezier(.76,0,.24,1) 5.85s forwards}.opening-panel.left{left:0;border-right:1px solid #d9b98b33}.opening-panel.right{right:0;border-left:1px solid #d9b98b33;animation-name:panelLeaveRight}
+@keyframes sceneFade{to{opacity:0;visibility:hidden;pointer-events:none}}@keyframes frameIn{from{opacity:0;inset:15%}to{opacity:1;inset:7%}}@keyframes scanLight{to{transform:translateX(110%)}}@keyframes orbitIn{to{transform:rotate(360deg)}}@keyframes beamIn{from{opacity:0;transform:rotate(35deg) scaleY(.2)}to{opacity:1;transform:rotate(35deg) scaleY(1)}}@keyframes copyIn{from{opacity:0;transform:translateY(24px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}@keyframes progressRun{to{transform:scaleX(1)}}@keyframes panelLeave{to{transform:translateX(-102%)}}@keyframes panelLeaveRight{to{transform:translateX(102%)}}
+@media(prefers-reduced-motion:reduce){.opening-scene,.opening-scene:before,.opening-scene:after,.opening-orbit,.opening-beam,.opening-copy,.opening-progress:after,.opening-panel{animation-duration:.01ms!important;animation-delay:0ms!important}}
 </style>
 </head>
-<body>
+<body class="intro-active">
+<div class="opening-scene" id="openingScene" aria-label="A birthday message for Jasmine"><div class="opening-orbit"></div><div class="opening-beam"></div><div class="opening-copy"><p class="opening-overline">A little something, made for you</p><h1 class="opening-title">For <em>Jasmine.</em></h1><p class="opening-date">15 &nbsp; / &nbsp; 11 &nbsp; / &nbsp; 26</p><div class="opening-progress"></div></div><div class="opening-panel left"></div><div class="opening-panel right"></div></div>
 <div class="grain"></div>
 <header class="sitebar"><span class="mark">J / 01</span><span>For Jasmine, always</span><span class="right"><span>A birthday, remembered</span><span>15—11—26</span></span></header>
 <main>
@@ -173,6 +191,7 @@ main{overflow:hidden}.hero{min-height:calc(100svh - 68px);padding:8vh 9vw 7vh;di
 <div class="grain"></div>
 <audio id="birthdaySong" preload="none" loop playsinline src="https://raw.githubusercontent.com/Sham2great/Happy-Birthday-ML-/main/Babylove%20-%20Orit%20%28Lyrics%29.mp3"></audio>
 <script>
+const opening=document.getElementById('openingScene');window.setTimeout(()=>{opening?.remove();document.body.classList.remove('intro-active')},8250);
 const song=document.getElementById('birthdaySong');let attempted=false;
 function startSong(){if(attempted)return;attempted=true;song.play().catch(()=>{attempted=false})}
 document.addEventListener('pointerdown',startSong,{capture:true});
