@@ -135,7 +135,7 @@ main{overflow:hidden}.hero{min-height:calc(100svh - 68px);padding:8vh 9vw 7vh;di
  </div>
  <div class="letter-layout">
   <aside class="letter-aside"><h2>Dear<br><em>Jasmine,</em></h2><p>Some things deserve more than a caption. So I wrote them down, and left them here for you.</p></aside>
-  <article class="letter-copy">
+  <article class="letter-copy" id="letterText">
    <p class="salute">My Jay,</p>
    <p>Before we started talking, I was honestly giving up on a lot of things. Love, marriage, and even life itself. I had reached a point where I genuinely felt like I held no value in this world, like I was just a waste of time. I never really expected that to change, either. But then you came along, and somewhere along the way, things started feeling different.</p>
    <p>I started catching myself smiling again. I found myself being happy just talking to you, even on our calls, and that's something I hadn't experienced in a long time. It's honestly crazy to me because I never thought I'd feel this way again. I don't think you fully understand how much that means to me. There's just something about the way you see me, something about how you understand me in ways that other people haven't. You make me feel welcome, like I have somewhere I can just be myself without having to question whether I'm wanted there. I haven't felt that in a while, and I don't think I'll ever be able to properly explain how grateful I am for it.</p>
@@ -166,9 +166,15 @@ envelope.addEventListener('click',()=>{
  envelope.setAttribute('aria-expanded','true');
  startSong();
  window.setTimeout(()=>{
-  document.getElementById('letter').classList.add('opened');
-  document.querySelector('.letter-layout').scrollIntoView({behavior:'smooth',block:'start'});
- },1050);
+  const room=document.getElementById('letter');
+  room.classList.add('opened');
+  // Wait for the reveal panel to expand before calculating its final position.
+  window.setTimeout(()=>{
+    const target=document.getElementById('letterText');
+    const top=target.getBoundingClientRect().top+window.scrollY-28;
+    window.scrollTo({top,behavior:'smooth'});
+  },1250);
+ },950);
 });
 const observer=new IntersectionObserver(items=>items.forEach(item=>{if(item.isIntersecting){item.target.classList.add('in');observer.unobserve(item.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
