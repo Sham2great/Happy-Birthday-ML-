@@ -79,8 +79,18 @@ main{overflow:hidden}.hero{min-height:calc(100svh - 68px);padding:8vh 9vw 7vh;di
 .envelope-button.open .env-seal{opacity:0;transform:translate(-50%,-50%) scale(.5)}
 .envelope-button.open .env-letter{transform:translateY(-115px);z-index:6;transition-delay:.3s}
 .envelope-hint{z-index:1;color:#9eb0c7;font:10px var(--mono);letter-spacing:.15em;text-transform:uppercase;margin:24px 0 0}
-.letter-layout{opacity:0;max-height:0;overflow:hidden;transform:translateY(35px);transition:opacity .9s ease,transform .9s ease,max-height 1.2s ease}
-.letter-room.opened .letter-layout{opacity:1;max-height:5000px;overflow:visible;transform:none}
+.letter-layout{opacity:0;max-height:0;overflow:hidden;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+.letter-room.opened .letter-layout{opacity:1;max-height:none;overflow:visible;transform:none}
+#letterText{scroll-margin-top:24px}
+.photo-interlude{background:#f1eee6;color:#18243a;padding:10px 9vw 110px}
+.photo-interlude-head{display:flex;justify-content:space-between;align-items:end;gap:30px;border-top:1px solid #17243b40;padding-top:24px;margin-bottom:28px}
+.photo-interlude-head h3{font:400 clamp(2rem,4vw,3.5rem) var(--serif);margin:0}
+.photo-interlude-head p{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#a45e50;max-width:200px;text-align:right}
+.photo-strip{display:grid;grid-template-columns:1.1fr .8fr 1.1fr;gap:14px;align-items:center}
+.photo-strip img{display:block;width:100%;height:300px;object-fit:cover;filter:saturate(.82);transition:transform .7s,filter .7s}
+.photo-strip img:nth-child(2){height:240px;transform:translateY(28px)}
+.photo-strip img:hover{transform:translateY(-5px) scale(1.015);filter:saturate(1)}
+@media(max-width:760px){.photo-interlude{padding:0 7vw 80px}.photo-interlude-head{align-items:start;flex-direction:column;gap:10px}.photo-interlude-head p{text-align:left}.photo-strip{grid-template-columns:1fr 1fr;gap:10px}.photo-strip img{height:210px}.photo-strip img:nth-child(2){height:170px;transform:none}.photo-strip img:last-child{grid-column:1/-1;width:78%;justify-self:center;height:230px}}
 .letter-room.opened .envelope-stage{min-height:260px;padding-bottom:35px}
 .letter-room.opened .envelope-prompt{font-size:1.6rem;margin-bottom:20px}
 .letter-room.opened .envelope-button{transform:scale(.65);margin:-30px 0}
@@ -117,6 +127,14 @@ main{overflow:hidden}.hero{min-height:calc(100svh - 68px);padding:8vh 9vw 7vh;di
   <article class="entry reveal"><span class="entry-no">02 — THE SHIFT</span><h3>Then I caught myself smiling.</h3><p>I started being happy just talking to you, even on our calls. I hadn't experienced that in a long time. I never thought I'd feel that way again.</p><img class="entry-photo" src="https://raw.githubusercontent.com/Sham2great/Happy-Birthday-ML-/main/ChatGPT%20Image%20Nov%2012%2C%202026%2C%2009_50_48%20PM.jpg" alt="A memory together"></article>
   <article class="entry reveal"><span class="entry-no">03 — WHAT YOU DO</span><h3>You make room for me.</h3><p>There's something about the way you see me and understand me. You make me feel welcome, like I can be myself without questioning whether I'm wanted there.</p></article>
   <article class="entry reveal"><span class="entry-no">04 — THE MOMENT</span><h3>And that first kiss.</h3><p>It felt right. Like I was finally with someone I truly loved. That moment made me realize just how special what we have is to me.</p><img class="entry-photo" src="https://raw.githubusercontent.com/Sham2great/Happy-Birthday-ML-/main/ChatGPT%20Image%20Nov%2012%2C%202026%2C%2009_51_01%20PM.jpg" alt="A moment to remember"></article>
+ </div>
+</section>
+<section class="photo-interlude" aria-label="More photographs">
+ <div class="photo-interlude-head"><h3>Just a few more of you.</h3><p>No captions needed / Just keep these close</p></div>
+ <div class="photo-strip">
+  <img src="https://raw.githubusercontent.com/Sham2great/Happy-Birthday-ML-/main/ChatGPT%20Image%20Nov%2012%2C%202026%2C%2009_43_17%20PM.jpg" alt="Jasmine photograph">
+  <img src="https://raw.githubusercontent.com/Sham2great/Happy-Birthday-ML-/main/ChatGPT%20Image%20Nov%2012%2C%202026%2C%2009_43_47%20PM.jpg" alt="Jasmine photograph">
+  <img src="https://raw.githubusercontent.com/Sham2great/Happy-Birthday-ML-/main/ChatGPT%20Image%20Nov%2012%2C%202026%2C%2009_43_56%20PM.jpg" alt="Jasmine photograph">
  </div>
 </section>
 <section class="quote-band">
@@ -168,12 +186,10 @@ envelope.addEventListener('click',()=>{
  window.setTimeout(()=>{
   const room=document.getElementById('letter');
   room.classList.add('opened');
-  // Wait for the reveal panel to expand before calculating its final position.
+  // Reveal first, then scroll to the actual letter text once it is in layout.
   window.setTimeout(()=>{
-    const target=document.getElementById('letterText');
-    const top=target.getBoundingClientRect().top+window.scrollY-28;
-    window.scrollTo({top,behavior:'smooth'});
-  },1250);
+    document.getElementById('letterText').scrollIntoView({behavior:'smooth',block:'start'});
+  },700);
  },950);
 });
 const observer=new IntersectionObserver(items=>items.forEach(item=>{if(item.isIntersecting){item.target.classList.add('in');observer.unobserve(item.target)}}),{threshold:.12});
